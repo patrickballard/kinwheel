@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-o/sP2Y4i9arfKfa+Ti2GTqrTXW8qI0nKFKdy/djLGIA=' 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XLEQ4nXAYIziFYZL1lw53HuHrvgy6vl1xVLv8YAOt4g=' 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Kinwheel: your whole family in one wheel</title>
@@ -2359,6 +2359,9 @@ fieldset {
   margin-top: 18px;
   font-size: 0.9375rem;
   color: var(--ink2);
+}
+.free a {
+  white-space: nowrap;
 }
 .welcome.going {
   opacity: 0;
@@ -8754,6 +8757,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 const isSmall = () => innerWidth <= 760;
 const TOUCH = matchMedia('(pointer: coarse)').matches,
   DEVICE = TOUCH ? 'device' : 'computer'; // what to call the thing the page is open on
+const CODE = 'https://github.com/patrickballard/kinwheel'; // where all of this can be read
 
 function put(node, attrs, kids) {
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -15885,7 +15889,7 @@ const Start = {
             'Look round Ada’s family',
           ),
         ),
-        el('p', { class: 'free' }, `Free. No account. Nothing leaves your ${DEVICE}.`),
+        el('p', { class: 'free' }, `Free. No account. Nothing leaves your ${DEVICE}. `, outLink(CODE, 'See the code')),
       ),
     );
     this.box.hidden = false;
@@ -16714,6 +16718,8 @@ async function mainMenu() {
           { text: 'Your family is kept in this browser only. Save a copy so you still have it if the browser is cleared.' },
         ]
       : []),
+    '-',
+    { icon: 'out', label: 'See the code', hint: 'All of Kinwheel is on GitHub', run: () => window.open(CODE, '_blank', 'noopener') },
   ]);
 }
 function addMenu() {

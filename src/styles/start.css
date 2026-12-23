@@ -63,6 +63,9 @@
   font-size: 0.9375rem;
   color: var(--ink2);
 }
+.free a {
+  white-space: nowrap;
+}
 .welcome.going {
   opacity: 0;
   transform: translateX(-24px);

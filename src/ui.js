@@ -6,6 +6,7 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 const isSmall = () => innerWidth <= 760;
 const TOUCH = matchMedia('(pointer: coarse)').matches,
   DEVICE = TOUCH ? 'device' : 'computer'; // what to call the thing the page is open on
+const CODE = 'https://github.com/patrickballard/kinwheel'; // where all of this can be read
 
 function put(node, attrs, kids) {
   for (const [k, v] of Object.entries(attrs || {})) {

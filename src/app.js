@@ -331,6 +331,8 @@ async function mainMenu() {
           { text: 'Your family is kept in this browser only. Save a copy so you still have it if the browser is cleared.' },
         ]
       : []),
+    '-',
+    { icon: 'out', label: 'See the code', hint: 'All of Kinwheel is on GitHub', run: () => window.open(CODE, '_blank', 'noopener') },
   ]);
 }
 function addMenu() {

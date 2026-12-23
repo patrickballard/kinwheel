@@ -287,7 +287,7 @@ const Start = {
             'Look round Ada’s family',
           ),
         ),
-        el('p', { class: 'free' }, `Free. No account. Nothing leaves your ${DEVICE}.`),
+        el('p', { class: 'free' }, `Free. No account. Nothing leaves your ${DEVICE}. `, outLink(CODE, 'See the code')),
       ),
     );
     this.box.hidden = false;
