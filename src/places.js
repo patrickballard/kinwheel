@@ -255,10 +255,28 @@ const Places = {
   /** Opens on the places the lines join, so one death far away doesn't shrink everything else. `all` takes in every place. */
   home(all) {
     const { found, links } = this.index,
-      joined = [...new Set(links.flatMap(l => [l.a, l.b]))],
-      exact = found.filter(p => !p.about);
-    const pts = (!all && joined.length > 3 ? joined : exact.length ? exact : found).map(p => toMap(p.lat, p.lon));
-    return this.frame(pts.length ? pts : [toMap(60, -11), toMap(36, 25)]);
+      joined = new Set(links.flatMap(l => [l.a, l.b])),
+      exact = found.filter(p => !p.about),
+      at = p => toMap(p.lat, p.lon),
+      some = !all && joined.size > 3,
+      pts = (some ? [...joined] : exact.length ? exact : found).map(at);
+    if (!pts.length) return this.frame([toMap(60, -11), toMap(36, 25)]);
+    let view = this.frame(pts);
+    if (!some) return view;
+    // Places with no line come in too while the map hardly shrinks for them, or one near the edge would be cut in half.
+    const least = view.k * 0.78,
+      grown = (box, q) => [
+        [Math.min(box[0][0], q[0]), Math.min(box[0][1], q[1])],
+        [Math.max(box[1][0], q[0]), Math.max(box[1][1], q[1])],
+      ];
+    let box = pts.reduce(grown, [pts[0], pts[0]]);
+    const rest = exact.filter(p => !joined.has(p)).map(p => [this.frame(grown(box, at(p))).k, at(p)]);
+    for (const [k, q] of rest.sort((a, b) => b[0] - a[0])) {
+      if (k < least) break;
+      const next = this.frame(grown(box, q));
+      if (next.k >= least) [box, view] = [grown(box, q), next];
+    }
+    return view;
   },
   draw() {
     const W = this.stage.clientWidth,

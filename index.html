@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XLEQ4nXAYIziFYZL1lw53HuHrvgy6vl1xVLv8YAOt4g=' 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ftrlTn8+gCDboEoyG9jBftM4OQ663WxEzPIqZguSGyI=' 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Kinwheel: your whole family in one wheel</title>
@@ -2462,6 +2462,26 @@ body[data-welcome] :is(.top, .tools) {
   }
   .free {
     margin-top: 10px;
+  }
+}
+
+/* On the smallest screens the wheel matters more than the words. */
+@media (max-width: 419px) and (orientation: portrait) {
+  .free a {
+    display: none; /* it would need a line of its own, and the menu has it too */
+  }
+}
+@media (max-width: 760px) and (max-height: 600px) and (orientation: portrait) {
+  .explain {
+    display: none;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .welcome {
+    padding-bottom: 116px; /* clear of the year bar */
+  }
+  .free {
+    display: none;
   }
 }
 
@@ -9514,7 +9534,7 @@ const Tree = {
 
   /** How many generations above the middle to draw, or null for all of them. Branches starts with a few, because all of
    *  them would make a page many metres long. */
-  chosenGens: deep => App.gens || (App.layout === 'branches' && deep > 4 ? 3 : null),
+  chosenGens: deep => App.gens || (App.layout === 'branches' && deep > (isSmall() ? 3 : 4) ? (isSmall() ? 2 : 3) : null),
   slots() {
     const { ix, data } = App,
       deep = deepest(ix, data.rootId),
@@ -12570,10 +12590,28 @@ const Places = {
   /** Opens on the places the lines join, so one death far away doesn't shrink everything else. `all` takes in every place. */
   home(all) {
     const { found, links } = this.index,
-      joined = [...new Set(links.flatMap(l => [l.a, l.b]))],
-      exact = found.filter(p => !p.about);
-    const pts = (!all && joined.length > 3 ? joined : exact.length ? exact : found).map(p => toMap(p.lat, p.lon));
-    return this.frame(pts.length ? pts : [toMap(60, -11), toMap(36, 25)]);
+      joined = new Set(links.flatMap(l => [l.a, l.b])),
+      exact = found.filter(p => !p.about),
+      at = p => toMap(p.lat, p.lon),
+      some = !all && joined.size > 3,
+      pts = (some ? [...joined] : exact.length ? exact : found).map(at);
+    if (!pts.length) return this.frame([toMap(60, -11), toMap(36, 25)]);
+    let view = this.frame(pts);
+    if (!some) return view;
+    // Places with no line come in too while the map hardly shrinks for them, or one near the edge would be cut in half.
+    const least = view.k * 0.78,
+      grown = (box, q) => [
+        [Math.min(box[0][0], q[0]), Math.min(box[0][1], q[1])],
+        [Math.max(box[1][0], q[0]), Math.max(box[1][1], q[1])],
+      ];
+    let box = pts.reduce(grown, [pts[0], pts[0]]);
+    const rest = exact.filter(p => !joined.has(p)).map(p => [this.frame(grown(box, at(p))).k, at(p)]);
+    for (const [k, q] of rest.sort((a, b) => b[0] - a[0])) {
+      if (k < least) break;
+      const next = this.frame(grown(box, q));
+      if (next.k >= least) [box, view] = [grown(box, q), next];
+    }
+    return view;
   },
   draw() {
     const W = this.stage.clientWidth,

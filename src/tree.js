@@ -343,7 +343,7 @@ const Tree = {
 
   /** How many generations above the middle to draw, or null for all of them. Branches starts with a few, because all of
    *  them would make a page many metres long. */
-  chosenGens: deep => App.gens || (App.layout === 'branches' && deep > 4 ? 3 : null),
+  chosenGens: deep => App.gens || (App.layout === 'branches' && deep > (isSmall() ? 3 : 4) ? (isSmall() ? 2 : 3) : null),
   slots() {
     const { ix, data } = App,
       deep = deepest(ix, data.rootId),

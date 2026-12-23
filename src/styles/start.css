@@ -168,6 +168,26 @@ body[data-welcome] :is(.top, .tools) {
   }
 }
 
+/* On the smallest screens the wheel matters more than the words. */
+@media (max-width: 419px) and (orientation: portrait) {
+  .free a {
+    display: none; /* it would need a line of its own, and the menu has it too */
+  }
+}
+@media (max-width: 760px) and (max-height: 600px) and (orientation: portrait) {
+  .explain {
+    display: none;
+  }
+}
+@media (max-height: 380px) and (orientation: landscape) {
+  .welcome {
+    padding-bottom: 116px; /* clear of the year bar */
+  }
+  .free {
+    display: none;
+  }
+}
+
 /* ---- letting go of a file ---- */
 .letgo {
   inset: 0;
