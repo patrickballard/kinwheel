@@ -1,0 +1,257 @@
+/* Finding more family with your own AI */
+.find-steps {
+  counter-reset: step;
+  margin-top: 8px;
+}
+.find-steps > li {
+  counter-increment: step;
+  position: relative;
+  padding: 22px 0 24px 44px;
+  border-top: 1px solid var(--line);
+}
+.find-steps > li:first-child {
+  border-top: 0;
+}
+.find-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 14px;
+  font: 600 2.25rem/1.15 var(--name);
+  color: var(--ink);
+}
+.panel .find-steps h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+}
+.find-small {
+  font-size: 0.9375rem;
+  color: var(--ink2);
+}
+.find-steps li > .find-small {
+  margin-top: 10px;
+}
+.find-steps h3 + .find-small {
+  margin-top: 0;
+}
+.find-places {
+  margin-top: 10px;
+}
+.find-place {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 10px 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  background: linear-gradient(var(--b, var(--line)), var(--b, var(--line))) no-repeat left / 5px calc(100% - 8px);
+}
+.find-place:hover {
+  background-color: var(--wash);
+}
+.find-place input,
+.find-top input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+.find-place b,
+.find-place small {
+  display: block;
+  line-height: 1.3;
+}
+.find-place b {
+  font-weight: 600;
+}
+.find-place small {
+  color: var(--ink2);
+  font-size: 0.875rem;
+}
+.find-more {
+  margin: 4px 0 0;
+}
+.find-wide {
+  width: 100%;
+  margin-top: 12px;
+}
+.find-wide:disabled,
+.find-bar .btn:disabled {
+  opacity: 1;
+  background: var(--wash);
+  border-color: var(--wash);
+  color: var(--ink2);
+  cursor: default;
+}
+.find-read {
+  margin-top: 12px;
+}
+.find-read summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  list-style: none;
+}
+.find-read summary::-webkit-details-marker {
+  display: none;
+}
+.find-read summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink2);
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.find-read[open] summary::before {
+  transform: rotate(45deg);
+}
+.find-preview {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.find-drop textarea {
+  margin-top: 10px;
+  resize: vertical;
+}
+.find-drop.over textarea {
+  border-style: dashed;
+  border-color: var(--ink);
+  background: var(--wash);
+}
+.find-drop textarea::placeholder {
+  color: var(--ink2);
+  opacity: 1;
+}
+.find-drop .row {
+  margin-top: 10px;
+}
+.find-wrong {
+  color: var(--m3);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.find-wrong:not(:empty) {
+  margin-top: 8px;
+}
+
+.find-cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+.find-card {
+  min-width: 0;
+  padding: 14px 16px 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--b, var(--rule)), var(--b, var(--rule))) no-repeat left / 7px 100% var(--sheet);
+}
+.find-card.off {
+  background-color: transparent;
+  background-size: 3px 100%;
+}
+.find-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+label.find-top {
+  cursor: pointer;
+  min-height: 40px;
+}
+.find-top input {
+  margin-top: 3px;
+}
+.find-top b {
+  display: block;
+  font: 600 1.25rem/1.25 var(--name);
+}
+.find-card.off .find-top b {
+  font-size: 1.0625rem;
+}
+.find-top small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--ink2);
+}
+.panel .find-card p {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+}
+.find-reason {
+  color: var(--ink);
+  padding-left: 10px;
+  border-left: 2px solid var(--warn);
+}
+.find-source {
+  margin-top: 12px;
+}
+.find-source blockquote {
+  margin: 0 0 4px;
+  font: italic 400 1.0625rem/1.45 var(--name);
+}
+.find-source figcaption {
+  font-size: 0.9375rem;
+}
+.find-source small {
+  display: block;
+  color: var(--ink2);
+  font-size: 0.875rem;
+}
+.find-sure b {
+  font-weight: 600;
+}
+.find-card > .btn {
+  margin-top: 12px;
+}
+.find-list {
+  list-style: disc;
+  padding-left: 1.2em;
+  font-size: 0.9375rem;
+}
+.find-list li {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.panel-body > .note:has(.find-list) {
+  margin-top: 16px;
+}
+.find-bar {
+  position: sticky;
+  bottom: -32px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  margin: 22px -24px -32px;
+  padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+  background: var(--sheet);
+  border-top: 1px solid var(--line);
+}
+.find-bar .solid {
+  flex: 1;
+}
+.find-next {
+  margin-top: 22px;
+}
+@media (max-width: 420px) {
+  .find-steps > li {
+    padding-left: 0;
+  }
+  .find-steps > li::before {
+    position: static;
+    float: left;
+    margin-right: 12px;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+}

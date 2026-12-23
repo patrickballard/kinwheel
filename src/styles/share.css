@@ -1,0 +1,255 @@
+/* ---- share ---- */
+.share[open] {
+  display: grid;
+  grid-template: 'head head' auto 'stage side' minmax(0, 1fr) / minmax(0, 1fr) 356px;
+  width: min(1000px, calc(100vw - 32px));
+  height: min(716px, calc(100dvh - 32px));
+  overflow: hidden;
+}
+.share-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.share-head h2 {
+  font-size: 1.375rem;
+}
+.share-stage {
+  grid-area: stage;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--wash);
+}
+.share-stage canvas,
+.share-stage video {
+  display: block;
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--shadow);
+}
+.share-stage > * {
+  grid-area: 1 / 1;
+}
+.share-side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+}
+.share-fields {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 24px 18px;
+}
+.share-pick + .share-pick,
+.share-about + .share-pick,
+.share-warn + .share-pick {
+  margin-top: 15px;
+}
+.share-pick legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.share-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.share-options label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.share-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.share-options span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 0.9375rem;
+}
+.share-options b {
+  font-weight: 500;
+}
+.share-options label:hover span {
+  background: var(--wash);
+}
+.share-options input:checked + span {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.share-options input:disabled {
+  cursor: default;
+}
+.share-pick input:disabled + span {
+  opacity: 0.6;
+}
+.share-pick input:disabled:not(:checked) + span {
+  background: none;
+}
+.share-options input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+[data-name='shape'] .share-options {
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+}
+[data-name='shape'] span {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  justify-content: start;
+  align-content: center;
+  justify-items: start;
+  gap: 0 10px;
+  min-height: 54px;
+  padding: 0 10px;
+  line-height: 1.25;
+}
+[data-name='shape'] i {
+  grid-row: 1 / 3;
+  place-self: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+[data-name='shape'] [data-value='wide'] i {
+  width: 26px;
+  height: 15px;
+}
+[data-name='shape'] [data-value='tall'] i {
+  width: 14px;
+  height: 25px;
+}
+[data-name='shape'] [data-value='poster'] i {
+  width: 26px;
+  height: 26px;
+}
+[data-name='shape'] small {
+  font-size: 0.8125rem;
+  color: var(--ink2);
+}
+[data-name='shape'] input:checked + span small {
+  color: inherit;
+}
+.share-about {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+.share-warn {
+  margin-top: 10px;
+  line-height: 1.4;
+  border-left: 4px solid var(--warn);
+  border-radius: 4px 8px 8px 4px;
+}
+.share-foot {
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--line);
+}
+.share-foot progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 8px;
+  accent-color: var(--m0);
+}
+.share-status {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.share-status:not(:empty) {
+  margin-bottom: 12px;
+}
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.share-actions .btn {
+  flex: 1 1 auto;
+  min-height: 46px;
+}
+@media (max-width: 760px) {
+  .share[open] {
+    grid-template: 'head' auto 'stage' minmax(0, 40%) 'side' minmax(0, 1fr) / 1fr;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .share-head {
+    padding: 8px 8px 8px 18px;
+  }
+  .share-side {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .share-fields {
+    padding: 14px 18px 18px;
+  }
+  .share-actions .btn:nth-last-child(3):first-child .icon,
+  .share-actions .btn:nth-last-child(3):first-child ~ .btn .icon {
+    display: none;
+  }
+  .share-foot {
+    padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-height: 520px) and (min-width: 560px) {
+  /* a phone on its side */
+  .share[open] {
+    grid-template: 'head head' auto 'stage side' minmax(0, 1fr) / minmax(0, 1fr) minmax(300px, 46%);
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .share-head {
+    padding: 4px 8px 4px 18px;
+  }
+  .share-side {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .share-foot {
+    padding: 8px 18px;
+  }
+}

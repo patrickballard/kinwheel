@@ -1,0 +1,8 @@
+my-family/
+/*.ged
+/family*.json
+/family*.html
+/pictures/
+tools/.cache/
+node_modules/
+.DS_Store

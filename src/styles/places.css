@@ -1,0 +1,329 @@
+/* ---- map ---- */
+.map {
+  background: var(--water);
+}
+.map text {
+  font-family: var(--ui);
+  fill: var(--ink3);
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.map .land {
+  fill: var(--land);
+  fill-rule: evenodd;
+  stroke: var(--rule);
+  stroke-width: 0.8;
+}
+.map .land path,
+.map .lake,
+.map .border,
+.map .state {
+  vector-effect: non-scaling-stroke;
+}
+.map .lake {
+  fill: var(--water);
+  stroke: var(--rule);
+  stroke-width: 0.6;
+  fill-rule: evenodd;
+}
+.map .border,
+.map path.state {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 0.9;
+  opacity: 0.75;
+  stroke-linejoin: round;
+}
+.map path.state {
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+}
+.map .names {
+  pointer-events: none;
+}
+.map .names text {
+  font-weight: 500;
+  stroke-width: 3px;
+}
+.map .names .land {
+  fill: var(--ink3);
+  letter-spacing: 0.07em;
+  stroke: var(--land);
+}
+.map .names .sea {
+  font: italic 500 13.5px var(--name);
+  fill: var(--ink2);
+  stroke: var(--water);
+}
+.map .names .state {
+  fill: var(--ink3);
+  font-weight: 400;
+}
+.map .names .town {
+  text-anchor: start;
+  font-weight: 400;
+  fill: var(--ink3);
+}
+.map .names circle {
+  fill: var(--ink3);
+}
+.map .moves path {
+  fill: var(--m, var(--ink3));
+}
+.map .moves path:hover {
+  opacity: 1;
+}
+.map .pin {
+  cursor: pointer;
+}
+.map .pin:focus {
+  outline: none;
+}
+.map .pin circle.dot {
+  fill: var(--ink);
+  stroke: var(--sheet);
+  stroke-width: 2;
+}
+.map .pin circle.reach {
+  fill: transparent;
+  stroke: none;
+}
+.map .pin circle.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.map .pin:hover .dot,
+.map .pin.on .dot {
+  fill: var(--m2);
+}
+.map .pin:focus-visible .dot {
+  stroke: var(--focus);
+  stroke-width: 5;
+}
+.map .pin text.n {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--on-ink);
+  stroke: none;
+}
+.map .pin text.l {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--ink);
+  stroke-width: 4px;
+}
+.map .pin text.l[text-anchor='start'] {
+  text-anchor: start;
+}
+.map .pin text.l[text-anchor='end'] {
+  text-anchor: end;
+}
+.map .pin.about .dot {
+  fill: var(--sheet);
+  stroke: var(--ink2);
+  stroke-dasharray: 3 3;
+}
+.map .pin.about text.n {
+  fill: var(--ink);
+}
+.map .pin.about text.l {
+  font-weight: 500;
+  fill: var(--ink2);
+}
+.map .pin.about:hover .dot,
+.map .pin.about.on .dot {
+  fill: var(--wash);
+}
+
+.mapcard {
+  position: absolute;
+  z-index: 2;
+  left: max(16px, env(safe-area-inset-left));
+  top: 78px;
+  width: 316px;
+  max-height: calc(100% - 170px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sheet);
+  font-size: 0.9063rem;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+.mapcard > * + *,
+.mapcard .about > * + * {
+  margin-top: 10px;
+}
+.mapcard b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.mapcard .hint {
+  color: var(--ink);
+}
+.mapcard .yearline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mapcard .btn {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.mapcard .btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.mapcard output {
+  font: 600 1.0625rem/1 var(--name);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mapcard summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+.mapcard summary::-webkit-details-marker {
+  display: none;
+}
+.mapcard summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin: -4px 4px 0 auto;
+  border: solid var(--ink3);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.mapcard details[open] > summary::after {
+  transform: rotate(225deg);
+  margin-top: 4px;
+}
+.mapcard .sides {
+  display: grid;
+  gap: 5px;
+  color: var(--ink);
+}
+.mapcard .sides li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mapcard .sides i {
+  flex: none;
+  width: 24px;
+  height: 7px;
+  background: var(--m);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
+}
+.mapcard .linkish {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.18em;
+}
+.mapcard .linkish:hover {
+  text-decoration-color: currentColor;
+}
+.mapcard .small,
+.mapcard small {
+  font-size: 0.8438rem;
+  color: var(--ink3);
+}
+.mapcard .lost {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.mapcard .lost ul {
+  max-height: 190px;
+  overflow: auto;
+  margin-top: 6px;
+}
+.mapcard .lost li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.mapcard .lost li span {
+  overflow-wrap: anywhere;
+}
+.mapcard .lost small {
+  white-space: nowrap;
+}
+#view-places .credit {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--sheet) 82%, transparent);
+  color: var(--ink2);
+}
+@media (max-width: 1160px) {
+  #view-places .credit {
+    left: auto;
+    right: 16px;
+    bottom: 68px;
+    transform: none;
+  }
+} /* above the buttons, not under the tabs */
+@media (max-width: 760px) {
+  #view-places .credit {
+    left: 8px;
+    right: auto;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    transform: none;
+    max-width: calc(100% - 80px);
+    white-space: normal;
+    line-height: 1.3;
+  }
+  body:has(#view-places:not([hidden])) .tools {
+    justify-content: flex-end;
+    padding-right: 10px;
+  } /* beside the credit */
+  .mapcard {
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-height: 58%;
+    padding: 8px 12px;
+  }
+  .mapcard > * + * {
+    margin-top: 4px;
+  }
+  .mapcard summary {
+    min-height: 40px;
+  }
+}
+@media (max-height: 520px) {
+  .mapcard {
+    width: 300px;
+    right: auto;
+    max-height: calc(100% - 140px);
+  }
+}

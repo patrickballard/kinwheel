@@ -1,0 +1,281 @@
+/* ---- the wheel, its years and the year bar ---- */
+.stage {
+  --fade: 9%;
+}
+.slice .plate {
+  transition:
+    fill 0.18s,
+    stroke 0.18s;
+}
+.slice text {
+  text-rendering: geometricPrecision;
+}
+.face {
+  pointer-events: none;
+}
+.face circle {
+  fill: none;
+  stroke: var(--sheet);
+  stroke-width: 1.6;
+}
+.hub .face circle {
+  stroke: var(--line);
+}
+.hub .plate {
+  stroke: var(--sheet);
+}
+
+/* one year: outlines for people not born yet, colour for the living, pale for the dead */
+.hub .when {
+  opacity: 0;
+}
+.hub text.big {
+  font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+.hub .who,
+.hub .when,
+.slice .label,
+.slice .face {
+  transition: opacity 0.25s;
+}
+.timed .hub .plate {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.timed .hub text.big,
+.timed .hub text.sub {
+  fill: var(--on-ink);
+}
+.timed .hub .when {
+  opacity: 1;
+}
+.timed .hub .who {
+  opacity: 0;
+}
+.unborn:not(.hub) .plate,
+.timed .gap .plate {
+  fill: transparent;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: none;
+  pointer-events: all;
+}
+.unborn .label,
+.unborn .face,
+.timed .gap .label {
+  opacity: 0;
+}
+.dead:not(.hub) .plate {
+  fill: color-mix(in oklab, var(--b) 24%, var(--paper));
+  stroke: color-mix(in oklab, var(--b) 24%, var(--paper));
+}
+.dead:not(.hub) text {
+  fill: var(--ink2);
+}
+.dead .face {
+  opacity: 0.55;
+}
+.dead:not(.hub) .plate {
+  transition-duration: 0.7s;
+}
+.still *,
+.crowd .plate {
+  transition: none !important;
+}
+
+.yearbar {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 4px 16px 4px 4px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.yb-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 40px;
+  height: 36px;
+  padding: 0 13px 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--wash);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+.yearbar:not([data-tight]) .yb-play {
+  min-width: 88px;
+}
+.yb-play:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.yb-play svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.yb-track {
+  position: relative;
+  min-width: 0;
+  height: 36px;
+}
+.yb-ticks {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 2px;
+  width: calc(100% - 18px);
+  height: 8px;
+  opacity: 0.75;
+}
+.yb-ticks path {
+  fill: none;
+  stroke-width: 1.4;
+  vector-effect: non-scaling-stroke;
+}
+.yb-out {
+  min-width: 6.9em;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.yearbar input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: 6px;
+}
+.yearbar input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--ink) calc(var(--done, 1) * 100%), var(--line) 0);
+}
+.yearbar input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--ink) calc(var(--done, 1) * 100%), var(--line) 0);
+}
+.yearbar input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--sheet);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.yearbar input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--sheet);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.yearbar[data-tight] {
+  gap: 8px;
+  padding-right: 12px;
+}
+.yearbar[data-tight] .yb-play {
+  padding: 0 9px;
+}
+.yearbar[data-tight] .yb-play span {
+  display: none;
+}
+.yearbar[data-tight] .yb-out {
+  min-width: 6.4em;
+  font-size: 0.875rem;
+}
+@media (max-width: 760px) {
+  .yb-play {
+    height: 40px;
+  }
+  .yearbar {
+    height: 48px;
+    padding-block: 3px;
+  }
+  .yb-track {
+    height: 40px;
+  }
+  .yb-ticks {
+    top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro .ring {
+    animation: unfurl 0.62s cubic-bezier(0.2, 0.9, 0.25, 1.06) backwards;
+    animation-delay: calc(var(--at) * 480ms);
+  }
+  .intro .ring:not(:last-of-type) .label,
+  .intro .ring:not(:last-of-type) .face {
+    animation: named 0.26s ease-out backwards calc(var(--at) * 480ms + 340ms);
+  }
+  @keyframes named {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes unfurl {
+    from {
+      opacity: 0;
+      transform: rotate(-16deg) scale(0.72);
+    }
+  }
+  .timed .alive:not(.hub) {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: arrive 0.42s cubic-bezier(0.25, 1.5, 0.5, 1);
+  }
+  .still .alive:not(.hub),
+  .crowd .alive:not(.hub) {
+    animation: none;
+  }
+  @keyframes arrive {
+    from {
+      transform: scale(0.45);
+    }
+  }
+  .landing .slice .plate {
+    transition:
+      fill 0.4s calc(var(--at) * 420ms),
+      stroke 0.4s calc(var(--at) * 420ms);
+  }
+  .landing .label,
+  .landing .face {
+    transition: opacity 0.3s calc(var(--at) * 420ms);
+  }
+  .landing .ring {
+    animation: swell 0.5s ease-in-out;
+    animation-delay: calc(var(--at) * 420ms);
+  }
+  @keyframes swell {
+    45% {
+      transform: scale(1.035);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .stage {
+    transition: none !important;
+    animation: none !important;
+  }
+}
